@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apply for Services — Nexus Agency</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>◆</text></svg>" />
+</head>
+<body>
+
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+<div class="toast" id="toast"></div>
+
+<!-- ─── NAVBAR ────────────────────────────────────── -->
+<nav class="navbar scrolled">
+  <div class="container">
+    <a href="index.html" class="nav-logo">Nex<span>us</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#why">Why Us</a></li>
+      <li><a href="index.html#process">Process</a></li>
+      <li><a href="index.html#pricing">Pricing</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="index.html" class="btn btn-ghost btn-sm">← Back</a>
+      <a href="admin.html" class="btn btn-outline btn-sm">Admin</a>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close btn btn-ghost" style="position:absolute;top:28px;right:24px;font-size:1.4rem">✕</button>
+  <a href="index.html">Home</a>
+  <a href="index.html#services">Services</a>
+  <a href="index.html#pricing">Pricing</a>
+  <a href="admin.html">Admin</a>
+</div>
+
+<!-- ─── HERO STRIP ─────────────────────────────────── -->
+<div style="background:var(--bg2);border-bottom:1px solid var(--border);padding:100px 0 56px;position:relative;overflow:hidden">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 70% 50%,rgba(201,168,76,0.05),transparent)"></div>
+  <div class="container" style="position:relative;z-index:1">
+    <span class="label">Service Application</span>
+    <h1 class="heading-xl" style="margin-top:12px;max-width:560px">Tell Us About<br><em class="italic gold">Your Company</em></h1>
+    <p class="body-lg" style="max-width:480px;margin-top:16px">Fill in the form below and our team will review your application within 24 hours. No commitment required.</p>
+  </div>
+</div>
+
+<!-- ─── FORM SECTION ───────────────────────────────── -->
+<section class="form-page" style="padding-top:64px;padding-bottom:80px">
+  <div class="container">
+    <div class="form-wrapper">
+
+      <!-- Left Info Panel -->
+      <div class="form-info">
+        <span class="label">What Happens Next</span>
+        <p>After you submit your application, here's what you can expect from the Nexus team.</p>
+        <div class="info-points">
+          <div class="info-point">
+            <div class="info-point-icon">📬</div>
+            <div>
+              <h4>Application Review</h4>
+              <p>Our team reviews your submission within 24 hours and checks for fit with our current capacity.</p>
+            </div>
+          </div>
+          <div class="info-point">
+            <div class="info-point-icon">📞</div>
+            <div>
+              <h4>Discovery Call Invite</h4>
+              <p>If there's alignment, we'll email you a Calendly link to book a 30-minute discovery session.</p>
+            </div>
+          </div>
+          <div class="info-point">
+            <div class="info-point-icon">📄</div>
+            <div>
+              <h4>Custom Proposal</h4>
+              <p>After the call, we build a tailored proposal with strategy, scope, and pricing within 3 business days.</p>
+            </div>
+          </div>
+          <div class="info-point">
+            <div class="info-point-icon">🚀</div>
+            <div>
+              <h4>Onboarding Kickoff</h4>
+              <p>Once approved, we assign your account team and begin the onboarding process immediately.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:48px;padding:24px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius2)">
+          <div class="label" style="margin-bottom:12px">Questions?</div>
+          <p style="font-size:0.875rem;color:var(--text2);margin-bottom:16px">Reach out to our team directly.</p>
+          <a href="mailto:hello@nexusagency.in" class="btn btn-outline btn-sm" style="width:100%;justify-content:center">hello@nexusagency.in</a>
+        </div>
+      </div>
+
+      <!-- Application Form -->
+      <div>
+        <div class="form-card" id="formContainer">
+          <h2 class="form-title">Service Application</h2>
+          <p class="form-subtitle">All fields marked with * are required.</p>
+
+          <form id="applicationForm" novalidate>
+
+            <!-- Company Info -->
+            <div style="margin-bottom:32px">
+              <div style="border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:28px">
+                <span class="label">Company Information</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="companyName">Company Name *</label>
+                <input type="text" id="companyName" class="form-input" placeholder="e.g. CloudStack Technologies" required />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="contactName">Contact Name *</label>
+                  <input type="text" id="contactName" class="form-input" placeholder="Your full name" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="email">Business Email *</label>
+                  <input type="email" id="email" class="form-input" placeholder="you@company.com" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="phone">Phone Number</label>
+                  <input type="tel" id="phone" class="form-input" placeholder="+91 98765 43210" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="website">Company Website</label>
+                  <input type="url" id="website" class="form-input" placeholder="https://yourcompany.com" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="industry">Industry *</label>
+                  <select id="industry" class="form-select" required>
+                    <option value="" disabled selected>Select your industry</option>
+                    <option>SaaS / Software</option>
+                    <option>Fintech</option>
+                    <option>Healthtech</option>
+                    <option>Edtech</option>
+                    <option>E-commerce / D2C</option>
+                    <option>Enterprise Tech</option>
+                    <option>AI / ML</option>
+                    <option>Cybersecurity</option>
+                    <option>Cloud / DevOps</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="companySize">Company Size *</label>
+                  <select id="companySize" class="form-select" required>
+                    <option value="" disabled selected>Select team size</option>
+                    <option>1–10 (Startup)</option>
+                    <option>11–50 (Early Stage)</option>
+                    <option>51–200 (Growth Stage)</option>
+                    <option>201–500 (Mid-market)</option>
+                    <option>500+ (Enterprise)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Services Needed -->
+            <div style="margin-bottom:32px">
+              <div style="border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:28px">
+                <span class="label">Services Required *</span>
+                <p style="font-size:0.8rem;color:var(--text2);margin-top:6px">Select all that apply</p>
+              </div>
+              <div class="service-selector">
+                <div class="service-option" data-service="Digital Advertising">
+                  <span class="service-option-icon">📣</span>
+                  <input type="checkbox" />
+                  Digital Advertising
+                </div>
+                <div class="service-option" data-service="Social Media Management">
+                  <span class="service-option-icon">📱</span>
+                  <input type="checkbox" />
+                  Social Media
+                </div>
+                <div class="service-option" data-service="Technical Support">
+                  <span class="service-option-icon">🛠</span>
+                  <input type="checkbox" />
+                  Technical Support
+                </div>
+                <div class="service-option" data-service="SEO & Content">
+                  <span class="service-option-icon">🔍</span>
+                  <input type="checkbox" />
+                  SEO & Content
+                </div>
+                <div class="service-option" data-service="Brand & UI/UX Design">
+                  <span class="service-option-icon">🎨</span>
+                  <input type="checkbox" />
+                  Brand & Design
+                </div>
+                <div class="service-option" data-service="Cloud & Infrastructure">
+                  <span class="service-option-icon">☁️</span>
+                  <input type="checkbox" />
+                  Cloud & DevOps
+                </div>
+              </div>
+            </div>
+
+            <!-- Budget & Timeline -->
+            <div style="margin-bottom:32px">
+              <div style="border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:28px">
+                <span class="label">Budget & Timeline</span>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="budget">Monthly Budget Range *</label>
+                  <select id="budget" class="form-select" required>
+                    <option value="" disabled selected>Select your budget</option>
+                    <option>Under ₹50,000/mo</option>
+                    <option>₹50K – ₹1L/mo</option>
+                    <option>₹1L – ₹3L/mo</option>
+                    <option>₹3L – ₹10L/mo</option>
+                    <option>₹10L+/mo</option>
+                    <option>Open to Discussion</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="timeline">Project Timeline *</label>
+                  <select id="timeline" class="form-select" required>
+                    <option value="" disabled selected>When to start?</option>
+                    <option>ASAP (This week)</option>
+                    <option>Within 2 weeks</option>
+                    <option>Next month</option>
+                    <option>Q2 2025</option>
+                    <option>Q3 2025</option>
+                    <option>Flexible / Just Exploring</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project Description -->
+            <div style="margin-bottom:32px">
+              <div style="border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:28px">
+                <span class="label">Project Details</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="description">Describe Your Goals *</label>
+                <textarea id="description" class="form-textarea" rows="5"
+                  placeholder="Tell us about your company, your current challenges, and what success looks like for you. The more detail you provide, the better we can tailor our proposal..." required></textarea>
+              </div>
+            </div>
+
+            <!-- Submit -->
+            <div class="form-submit-area">
+              <label class="form-agree">
+                <input type="checkbox" id="agreeTerms" required />
+                <span>I agree to Nexus Agency's <a href="#" style="color:var(--gold)">Terms of Service</a> and <a href="#" style="color:var(--gold)">Privacy Policy</a>. I understand my data will be used to process this application.</span>
+              </label>
+              <button type="submit" class="btn btn-gold btn-lg" id="submitBtn" style="width:100%;justify-content:center">
+                Submit Application →
+              </button>
+              <p style="font-size:0.75rem;color:var(--text3);text-align:center;margin-top:12px">We typically respond within 24 hours on business days.</p>
+            </div>
+          </form>
+
+          <!-- Success Message -->
+          <div class="success-msg" id="successMsg">
+            <div class="success-icon">✓</div>
+            <h3 class="heading-md" style="margin-bottom:12px">Application Received!</h3>
+            <p style="color:var(--text2);max-width:340px;margin:0 auto 28px">
+              Thank you for applying. Our team will review your submission and reach out within 24 hours.
+            </p>
+            <a href="index.html" class="btn btn-gold">← Back to Home</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER MINI ─────────────────────────────────── -->
+<div style="border-top:1px solid var(--border);padding:24px 0;background:var(--bg)">
+  <div class="container flex-between">
+    <p style="font-size:0.8rem;color:var(--text3)">© 2025 Nexus Agency. All rights reserved.</p>
+    <a href="index.html" style="font-size:0.8rem;color:var(--text2)">← Back to Homepage</a>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+  // Make sure the form's agree checkbox doesn't block submission validation
+  document.getElementById('submitBtn').addEventListener('click', () => {
+    const agree = document.getElementById('agreeTerms');
+    if (!agree.checked) {
+      showToast('Please agree to the terms to continue.', 'error');
+    }
+  });
+</script>
+</body>
+</html>

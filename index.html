@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus Agency — Digital Services for Tech Companies</title>
+  <meta name="description" content="Premium digital services for ambitious tech companies. Advertising, social media, technical support and more." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>◆</text></svg>" />
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- ─── NAVBAR ─────────────────────────────────────── -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">Nex<span>us</span></a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#testimonials">Clients</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="admin.html" class="btn btn-ghost btn-sm">Admin</a>
+      <a href="apply.html" class="btn btn-gold btn-sm">Apply Now →</a>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close btn btn-ghost" style="position:absolute;top:28px;right:24px;font-size:1.4rem">✕</button>
+  <a href="#services">Services</a>
+  <a href="#why">Why Us</a>
+  <a href="#process">Process</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#testimonials">Clients</a>
+  <a href="apply.html" class="btn btn-gold" style="margin-top:16px">Apply Now →</a>
+</div>
+
+<!-- ─── HERO ───────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-label">
+        <span class="dot"></span>
+        <span class="label">Premium Digital Agency</span>
+      </div>
+      <h1 class="display hero-title">
+        We Scale<br>
+        <em>Tech Brands</em><br>
+        Globally
+      </h1>
+      <p class="hero-desc">
+        Nexus is the strategic partner ambitious tech companies choose when they're ready to dominate their market — through precision advertising, elite social media, and end‑to‑end technical support.
+      </p>
+      <div class="hero-cta flex gap-16">
+        <a href="apply.html" class="btn btn-gold btn-lg">Start Your Project →</a>
+        <a href="#services" class="btn btn-outline btn-lg">Explore Services</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num" data-count="180" data-suffix="+">0+</div>
+          <p>Clients Served</p>
+        </div>
+        <div class="hero-stat">
+          <div class="num" data-count="94" data-suffix="%">0%</div>
+          <p>Retention Rate</p>
+        </div>
+        <div class="hero-stat">
+          <div class="num" data-count="12" data-suffix="x">0x</div>
+          <p>Avg. ROI Delivered</p>
+        </div>
+        <div class="hero-stat">
+          <div class="num" data-count="5" data-suffix=" yrs">0 yrs</div>
+          <p>Industry Experience</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-orb orb-1"><div class="orb-dot"></div></div>
+    <div class="hero-orb orb-2"></div>
+    <div class="hero-orb orb-3"></div>
+  </div>
+</section>
+
+<!-- ─── MARQUEE ────────────────────────────────────── -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marqueeTrack">
+    <div class="marquee-item"><span class="dot"></span>Advertising</div>
+    <div class="marquee-item"><span class="dot"></span>Social Media Management</div>
+    <div class="marquee-item"><span class="dot"></span>Technical Support</div>
+    <div class="marquee-item"><span class="dot"></span>SEO & Content</div>
+    <div class="marquee-item"><span class="dot"></span>Brand Strategy</div>
+    <div class="marquee-item"><span class="dot"></span>Performance Marketing</div>
+    <div class="marquee-item"><span class="dot"></span>UI/UX Design</div>
+    <div class="marquee-item"><span class="dot"></span>Cloud Infrastructure</div>
+    <div class="marquee-item"><span class="dot"></span>Advertising</div>
+    <div class="marquee-item"><span class="dot"></span>Social Media Management</div>
+    <div class="marquee-item"><span class="dot"></span>Technical Support</div>
+    <div class="marquee-item"><span class="dot"></span>SEO & Content</div>
+    <div class="marquee-item"><span class="dot"></span>Brand Strategy</div>
+    <div class="marquee-item"><span class="dot"></span>Performance Marketing</div>
+    <div class="marquee-item"><span class="dot"></span>UI/UX Design</div>
+    <div class="marquee-item"><span class="dot"></span>Cloud Infrastructure</div>
+  </div>
+</div>
+
+<!-- ─── SERVICES ──────────────────────────────────── -->
+<section id="services">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">What We Do</span>
+      <h2 class="heading-xl">Services Built for<br><em class="italic">Modern Tech Brands</em></h2>
+      <p>From growth hacking to infrastructure — we offer a complete suite of digital services tailored for tech companies ready to scale.</p>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:24px">
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon">📣</div>
+        <div class="service-arrow">↗</div>
+        <h3>Digital Advertising</h3>
+        <p>Data-driven ad campaigns across Google, Meta, LinkedIn, and programmatic networks. We turn ad spend into measurable business outcomes.</p>
+        <ul class="service-features">
+          <li>Google & Meta Ads Management</li>
+          <li>Programmatic Display Campaigns</li>
+          <li>Retargeting & Conversion Optimization</li>
+          <li>Monthly Performance Reports</li>
+        </ul>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon">📱</div>
+        <div class="service-arrow">↗</div>
+        <h3>Social Media Management</h3>
+        <p>Full-service social media strategy, content creation, and community management that builds authentic brand presence at scale.</p>
+        <ul class="service-features">
+          <li>Multi-platform Content Strategy</li>
+          <li>Professional Copywriting & Design</li>
+          <li>Community Engagement & Moderation</li>
+          <li>Analytics & Growth Reporting</li>
+        </ul>
+      </div>
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-icon">🛠</div>
+        <div class="service-arrow">↗</div>
+        <h3>Technical Support</h3>
+        <p>Dedicated technical support tiers for SaaS and enterprise products — from helpdesk to deep integrations and infrastructure ops.</p>
+        <ul class="service-features">
+          <li>24/7 Helpdesk & Ticketing System</li>
+          <li>Integration & API Support</li>
+          <li>Infrastructure Monitoring</li>
+          <li>SLA-backed Response Times</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon">🔍</div>
+        <div class="service-arrow">↗</div>
+        <h3>SEO & Content Marketing</h3>
+        <p>Organic growth strategies that compound over time — from technical SEO audits to thought leadership content that converts.</p>
+        <ul class="service-features">
+          <li>Technical SEO Audit & Fixes</li>
+          <li>Blog & Long-form Content</li>
+          <li>Backlink Acquisition</li>
+          <li>Keyword Strategy & Tracking</li>
+        </ul>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon">🎨</div>
+        <div class="service-arrow">↗</div>
+        <h3>Brand & UI/UX Design</h3>
+        <p>From brand identity systems to pixel-perfect interfaces — we make your product look and feel like the market leader it aims to be.</p>
+        <ul class="service-features">
+          <li>Brand Identity & Guidelines</li>
+          <li>Product UI/UX Design</li>
+          <li>Landing Page Design</li>
+          <li>Motion & Illustration</li>
+        </ul>
+      </div>
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-icon">☁️</div>
+        <div class="service-arrow">↗</div>
+        <h3>Cloud & Infrastructure</h3>
+        <p>Scalable cloud architecture, DevOps pipelines, and infrastructure management so your team ships faster with confidence.</p>
+        <ul class="service-features">
+          <li>AWS / GCP / Azure Setup</li>
+          <li>CI/CD Pipeline Configuration</li>
+          <li>Performance & Cost Optimization</li>
+          <li>Security & Compliance Review</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:56px" class="reveal">
+      <a href="apply.html" class="btn btn-gold btn-lg">Apply for a Service →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHY US ──────────────────────────────────────── -->
+<section id="why">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-left reveal">
+        <div class="why-image">
+          <div class="why-image-inner">
+            <svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="80" cy="80" r="70" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+              <circle cx="80" cy="80" r="50" stroke="rgba(201,168,76,0.15)" stroke-width="1"/>
+              <circle cx="80" cy="80" r="30" fill="rgba(201,168,76,0.08)"/>
+              <path d="M80 20 L80 140 M20 80 L140 80" stroke="rgba(201,168,76,0.1)" stroke-width="1"/>
+              <circle cx="80" cy="80" r="6" fill="rgba(201,168,76,0.6)"/>
+              <circle cx="80" cy="30" r="4" fill="rgba(201,168,76,0.4)"/>
+              <circle cx="130" cy="80" r="4" fill="rgba(201,168,76,0.3)"/>
+              <circle cx="80" cy="130" r="4" fill="rgba(201,168,76,0.3)"/>
+              <circle cx="30" cy="80" r="4" fill="rgba(201,168,76,0.4)"/>
+            </svg>
+          </div>
+        </div>
+        <div class="why-badge" style="position:absolute;bottom:-20px;right:-20px">
+          <span class="num" data-count="180" data-suffix="+">180+</span>
+          <span>Tech Clients</span>
+        </div>
+      </div>
+
+      <div class="why-right">
+        <span class="label reveal">Why Choose Nexus</span>
+        <h2 class="heading-xl reveal" style="margin-top:16px">We Don't Do<br><em class="italic gold">Average Work</em></h2>
+        <p class="body-lg reveal" style="margin-top:20px">We exist to be the agency you never have to second-guess. Every decision is backed by data, every campaign is built to last, and every client gets our best — always.</p>
+
+        <div class="why-points">
+          <div class="why-point reveal reveal-delay-1">
+            <span class="why-point-num">01</span>
+            <div>
+              <h4>Tech-Native Expertise</h4>
+              <p>Our entire team has worked inside tech companies. We speak your language, understand your stack, and know what metrics actually matter.</p>
+            </div>
+          </div>
+          <div class="why-point reveal reveal-delay-2">
+            <span class="why-point-num">02</span>
+            <div>
+              <h4>Full Transparency</h4>
+              <p>Real-time dashboards, weekly syncs, and monthly strategy reviews. You always know exactly what we're doing and why.</p>
+            </div>
+          </div>
+          <div class="why-point reveal reveal-delay-3">
+            <span class="why-point-num">03</span>
+            <div>
+              <h4>Results-Guaranteed Approach</h4>
+              <p>We tie our retainers to performance benchmarks. If we don't hit targets, you don't pay full price. Period.</p>
+            </div>
+          </div>
+          <div class="why-point reveal reveal-delay-4">
+            <span class="why-point-num">04</span>
+            <div>
+              <h4>Dedicated Account Teams</h4>
+              <p>No account shuffling. You get the same senior team from kickoff to delivery — people who genuinely care about your success.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROCESS ────────────────────────────────────── -->
+<section id="process">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">How It Works</span>
+      <h2 class="heading-xl">Simple Process,<br><em class="italic">Exceptional Results</em></h2>
+      <p>From your first inquiry to ongoing delivery — a clear, structured journey designed to minimize friction and maximize impact.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal reveal-delay-1">
+        <div class="step-num">01</div>
+        <h4>Apply Online</h4>
+        <p>Submit your application with your company details and the services you need. Takes less than 5 minutes.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <div class="step-num">02</div>
+        <h4>Discovery Call</h4>
+        <p>Our team reviews your application and schedules a 30-min discovery call to understand your goals and challenges.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <div class="step-num">03</div>
+        <h4>Strategy Proposal</h4>
+        <p>We craft a custom strategy and proposal tailored to your company, budget, and growth objectives.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-4">
+        <div class="step-num">04</div>
+        <h4>Onboarding</h4>
+        <p>Upon approval, your dedicated account team is assigned and we begin a structured 2-week onboarding sprint.</p>
+      </div>
+      <div class="process-step reveal" style="transition-delay:0.5s">
+        <div class="step-num">05</div>
+        <h4>Launch & Scale</h4>
+        <p>We execute, iterate, and scale — with full reporting and strategy reviews on a regular cadence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ──────────────────────────────── -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Client Stories</span>
+      <h2 class="heading-xl">Trusted by Teams<br><em class="italic">Building the Future</em></h2>
+    </div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card featured reveal">
+        <div>
+          <div class="stars">★★★★★</div>
+          <div class="quote-mark">"</div>
+          <p class="testimonial-text" style="font-size:1.1rem;color:var(--text)">
+            Nexus transformed our go-to-market entirely. In six months, our qualified pipeline doubled and our cost-per-acquisition dropped by 60%. They're not just an agency — they're a genuine growth partner embedded in our strategy.
+          </p>
+        </div>
+        <div class="testimonial-author">
+          <div class="author-avatar">AK</div>
+          <div>
+            <div class="author-name">Aarav Kumar</div>
+            <div class="author-role">CEO, CloudStack Technologies</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="testimonial-card reveal" style="margin-bottom:24px">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">The social media team is exceptional. Our LinkedIn engagement went from virtually zero to 40K monthly impressions in just three months. Their content actually resonates with our technical audience.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:linear-gradient(135deg,#6c63ff,#9d99ff)">SR</div>
+            <div>
+              <div class="author-name">Shreya Rao</div>
+              <div class="author-role">Marketing Head, DevPilot Inc.</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">Their technical support team is outstanding. Response times are incredible and their engineers actually understand our product. It's like having an extension of our own team.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:linear-gradient(135deg,#4ade80,#22d3ee)">MP</div>
+            <div>
+              <div class="author-name">Mihir Patel</div>
+              <div class="author-role">CTO, Zeroloop Systems</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="testimonial-card reveal reveal-delay-1" style="margin-bottom:24px">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">From day one, Nexus felt like a team that actually cared about our growth. The transparency and quality of communication is unlike anything we've experienced with other agencies.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">NT</div>
+            <div>
+              <div class="author-name">Neha Trivedi</div>
+              <div class="author-role">Founder, Finloom AI</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-3">
+          <div class="stars">★★★★☆</div>
+          <p class="testimonial-text">The SEO and content team delivered measurable organic growth in a highly competitive SaaS niche. Our domain authority jumped 18 points and inbound leads grew steadily over six months.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:linear-gradient(135deg,#ec4899,#8b5cf6)">RS</div>
+            <div>
+              <div class="author-name">Ravi Sharma</div>
+              <div class="author-role">Growth Lead, Iteraflow</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PRICING ────────────────────────────────────── -->
+<section id="pricing" style="background:var(--bg)">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Investment Tiers</span>
+      <h2 class="heading-xl">Transparent Pricing,<br><em class="italic">Zero Surprises</em></h2>
+      <p>Choose a plan that fits your current stage. All plans include a dedicated account manager and monthly strategy calls.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card reveal reveal-delay-1">
+        <div class="pricing-name">Starter</div>
+        <div class="pricing-price">₹49K <span>/mo</span></div>
+        <div class="pricing-desc">For early-stage startups and small tech teams just getting started with digital.</div>
+        <ul class="pricing-features">
+          <li><span class="check">◆</span> 1 Core Service</li>
+          <li><span class="check">◆</span> Monthly Strategy Call</li>
+          <li><span class="check">◆</span> Basic Analytics Dashboard</li>
+          <li><span class="check">◆</span> Email Support (48hr SLA)</li>
+          <li class="disabled"><span class="cross">—</span> Dedicated Account Manager</li>
+          <li class="disabled"><span class="cross">—</span> Custom Reporting</li>
+          <li class="disabled"><span class="cross">—</span> Priority Onboarding</li>
+        </ul>
+        <a href="apply.html" class="btn btn-outline" style="width:100%;justify-content:center">Get Started</a>
+      </div>
+      <div class="pricing-card popular reveal reveal-delay-2">
+        <div class="popular-badge">Most Popular</div>
+        <div class="pricing-name">Growth</div>
+        <div class="pricing-price">₹1.2L <span>/mo</span></div>
+        <div class="pricing-desc">For scaling companies that need a full-service digital partner across multiple channels.</div>
+        <ul class="pricing-features">
+          <li><span class="check">◆</span> 3 Core Services</li>
+          <li><span class="check">◆</span> Bi-weekly Strategy Calls</li>
+          <li><span class="check">◆</span> Advanced Analytics Dashboard</li>
+          <li><span class="check">◆</span> Dedicated Account Manager</li>
+          <li><span class="check">◆</span> Priority Support (8hr SLA)</li>
+          <li><span class="check">◆</span> Custom Monthly Reports</li>
+          <li class="disabled"><span class="cross">—</span> 24/7 Emergency Line</li>
+        </ul>
+        <a href="apply.html" class="btn btn-gold" style="width:100%;justify-content:center">Apply Now →</a>
+      </div>
+      <div class="pricing-card reveal reveal-delay-3">
+        <div class="pricing-name">Enterprise</div>
+        <div class="pricing-price">Custom</div>
+        <div class="pricing-desc">For established tech companies requiring a fully embedded agency partner at scale.</div>
+        <ul class="pricing-features">
+          <li><span class="check">◆</span> All Services Included</li>
+          <li><span class="check">◆</span> Weekly Leadership Reviews</li>
+          <li><span class="check">◆</span> Executive Dashboard Access</li>
+          <li><span class="check">◆</span> Senior Account Director</li>
+          <li><span class="check">◆</span> 24/7 Emergency Line</li>
+          <li><span class="check">◆</span> Quarterly Business Reviews</li>
+          <li><span class="check">◆</span> SLA-Guaranteed Performance</li>
+        </ul>
+        <a href="apply.html" class="btn btn-outline" style="width:100%;justify-content:center">Contact Sales</a>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--text3);font-size:0.8rem;margin-top:32px" class="reveal">All pricing in INR. Custom packages available. Minimum 3-month commitment on all plans.</p>
+  </div>
+</section>
+
+<!-- ─── CTA ────────────────────────────────────────── -->
+<section id="cta-section">
+  <div class="container">
+    <div class="cta-box reveal">
+      <span class="label">Ready to Scale?</span>
+      <h2 class="heading-xl" style="margin-top:16px">Your Next Chapter<br>Starts with a <em class="italic gold">Conversation</em></h2>
+      <p>Apply today and get a response from our team within 24 hours. No obligations, just a genuine conversation about how we can help you grow.</p>
+      <div class="flex-center gap-16">
+        <a href="apply.html" class="btn btn-gold btn-lg">Apply for Services →</a>
+        <a href="mailto:hello@nexusagency.in" class="btn btn-outline btn-lg">Say Hello</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo" style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300">Nex<span style="color:var(--gold);font-style:italic">us</span></div>
+        <p>Premium digital services for ambitious tech companies. We help you grow faster, look sharper, and build stronger.</p>
+        <div class="social-links">
+          <a href="#" class="social-link">in</a>
+          <a href="#" class="social-link">𝕏</a>
+          <a href="#" class="social-link">ig</a>
+          <a href="#" class="social-link">yt</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul class="footer-links">
+          <li><a href="apply.html">Digital Advertising</a></li>
+          <li><a href="apply.html">Social Media</a></li>
+          <li><a href="apply.html">Technical Support</a></li>
+          <li><a href="apply.html">SEO & Content</a></li>
+          <li><a href="apply.html">UI/UX Design</a></li>
+          <li><a href="apply.html">Cloud & DevOps</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul class="footer-links">
+          <li><a href="#why">About Us</a></li>
+          <li><a href="#process">How It Works</a></li>
+          <li><a href="#testimonials">Case Studies</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="admin.html">Admin Portal</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul class="footer-links">
+          <li><a href="mailto:hello@nexusagency.in">hello@nexusagency.in</a></li>
+          <li><a href="tel:+919999000000">+91 99990 00000</a></li>
+          <li><a href="#">Bengaluru, India</a></li>
+          <li><a href="apply.html">Book a Call</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Nexus Agency. All rights reserved.</p>
+      <p style="color:var(--text3);font-size:0.75rem">Privacy Policy · Terms of Service</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

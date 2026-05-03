@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Nexus Agency</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>◆</text></svg>" />
+</head>
+<body>
+
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  LOGIN SCREEN                                       -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="admin-login" id="adminLoginPage">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 40%,rgba(201,168,76,0.06),transparent)"></div>
+  <div class="admin-login-card" style="position:relative;z-index:1">
+    <div class="admin-logo">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300">
+        Nex<span style="color:var(--gold);font-style:italic">us</span>
+      </div>
+      <p style="font-size:0.75rem;color:var(--text3);letter-spacing:0.15em;text-transform:uppercase;margin-top:4px">Admin Portal</p>
+    </div>
+
+    <div class="divider divider-center"></div>
+
+    <h2 style="font-size:1.6rem;margin-bottom:6px">Welcome Back</h2>
+    <p style="font-size:0.875rem;color:var(--text2);margin-bottom:36px">Sign in to manage client applications</p>
+
+    <form id="adminLoginForm">
+      <div class="form-group" style="text-align:left">
+        <label class="form-label" for="adminUser">Username</label>
+        <input type="text" id="adminUser" class="form-input" placeholder="admin" value="admin" />
+      </div>
+      <div class="form-group" style="text-align:left">
+        <label class="form-label" for="adminPass">Password</label>
+        <input type="password" id="adminPass" class="form-input" placeholder="Enter password" />
+        <p style="font-size:0.75rem;color:var(--text3);margin-top:6px">Default: nexus2024 (change in main.js)</p>
+      </div>
+      <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;margin-top:8px">
+        Sign In →
+      </button>
+    </form>
+
+    <div style="margin-top:32px;padding-top:24px;border-top:1px solid var(--border)">
+      <a href="index.html" style="font-size:0.8rem;color:var(--text3)">← Back to Website</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  ADMIN DASHBOARD                                    -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="admin-layout" id="adminLayout">
+
+  <!-- ─── SIDEBAR ──────────────────────────────── -->
+  <aside class="admin-sidebar">
+    <div class="sidebar-brand">
+      Nex<span style="color:var(--gold);font-style:italic">us</span>
+      <span style="font-size:0.7rem;color:var(--text3);display:block;font-family:'DM Sans',sans-serif;font-weight:400;letter-spacing:0.1em;text-transform:uppercase;margin-top:4px">Admin</span>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-item active" data-panel="dashboard">
+        <span class="icon">◈</span> Dashboard
+      </div>
+      <div class="sidebar-item" data-panel="applications">
+        <span class="icon">📋</span> Applications
+      </div>
+      <div class="sidebar-item" data-panel="services">
+        <span class="icon">◆</span> Services
+      </div>
+      <div class="sidebar-item" data-panel="settings">
+        <span class="icon">⚙</span> Settings
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-item" onclick="adminLogout()" style="color:var(--red)">
+        <span class="icon">↩</span> Logout
+      </div>
+    </div>
+  </aside>
+
+  <!-- ─── MAIN CONTENT ──────────────────────────── -->
+  <main class="admin-main">
+
+    <!-- TOP BAR -->
+    <div class="admin-topbar">
+      <div>
+        <h1 id="panelTitle">Dashboard</h1>
+        <p style="font-size:0.8rem;color:var(--text3);margin-top:4px" id="panelSubtitle">Welcome back — here's what's happening</p>
+      </div>
+      <div class="flex gap-16">
+        <a href="index.html" target="_blank" class="btn btn-outline btn-sm">View Site ↗</a>
+        <a href="apply.html" target="_blank" class="btn btn-gold btn-sm">+ New Application</a>
+      </div>
+    </div>
+
+    <!-- ── PANEL: DASHBOARD ───────────────────── -->
+    <div class="admin-panel active" id="panel-dashboard">
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="statTotal">—</div>
+          <div class="stat-label">Total Applications</div>
+          <div class="stat-change up">↑ All time</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statPending" style="color:var(--gold)">—</div>
+          <div class="stat-label">Awaiting Review</div>
+          <div class="stat-change" style="color:var(--text3)">Needs attention</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statApproved" style="color:var(--green)">—</div>
+          <div class="stat-label">Approved Clients</div>
+          <div class="stat-change up">Active accounts</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statRejected" style="color:var(--red)">—</div>
+          <div class="stat-label">Rejected / Closed</div>
+          <div class="stat-change down">Archived</div>
+        </div>
+      </div>
+
+      <!-- Recent Applications -->
+      <div class="table-container">
+        <div class="table-header">
+          <h3>Recent Applications</h3>
+          <div class="table-controls">
+            <button class="btn btn-outline btn-sm" onclick="loadApplications()">↺ Refresh</button>
+            <button class="btn btn-gold btn-sm" onclick="exportCSV()">⬇ Export CSV</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Contact</th>
+                <th>Services</th>
+                <th>Budget</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="applicationsBody">
+              <tr class="loading-row"><td colspan="7">Click Refresh to load applications</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PANEL: APPLICATIONS ────────────────── -->
+    <div class="admin-panel" id="panel-applications">
+      <div class="table-container">
+        <div class="table-header">
+          <h3>All Applications</h3>
+          <div class="table-controls">
+            <input type="text" class="table-search" id="searchInput" placeholder="Search company, email..." />
+            <select class="filter-select" id="filterStatus">
+              <option value="">All Status</option>
+              <option value="Pending">Pending</option>
+              <option value="Approved">Approved</option>
+              <option value="Rejected">Rejected</option>
+              <option value="In Progress">In Progress</option>
+            </select>
+            <button class="btn btn-outline btn-sm" onclick="loadApplications()">↺ Refresh</button>
+            <button class="btn btn-gold btn-sm" onclick="exportCSV()">⬇ Export</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Contact</th>
+                <th>Services</th>
+                <th>Budget</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="applicationsBody">
+              <tr class="loading-row"><td colspan="7">⟳ Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PANEL: SERVICES ────────────────────── -->
+    <div class="admin-panel" id="panel-services">
+      <div class="grid-3" style="gap:20px">
+        <div class="card">
+          <div style="font-size:2rem;margin-bottom:16px">📣</div>
+          <h3 style="font-size:1.1rem;margin-bottom:8px">Digital Advertising</h3>
+          <p style="font-size:0.85rem;color:var(--text2);margin-bottom:16px">Google, Meta, LinkedIn campaigns</p>
+          <div class="flex gap-8">
+            <span class="tag tag-green">Active</span>
+            <span class="tag tag-gold">42 Clients</span>
+          </div>
+        </div>
+        <div class="card">
+          <div style="font-size:2rem;margin-bottom:16px">📱</div>
+          <h3 style="font-size:1.1rem;margin-bottom:8px">Social Media</h3>
+          <p style="font-size:0.85rem;color:var(--text2);margin-bottom:16px">Strategy, content, community</p>
+          <div class="flex gap-8">
+            <span class="tag tag-green">Active</span>
+            <span class="tag tag-gold">38 Clients</span>
+          </div>
+        </div>
+        <div class="card">
+          <div style="font-size:2rem;margin-bottom:16px">🛠</div>
+          <h3 style="font-size:1.1rem;margin-bottom:8px">Technical Support</h3>
+          <p style="font-size:0.85rem;color:var(--text2);margin-bottom:16px">Helpdesk, integrations, SLA</p>
+          <div class="flex gap-8">
+            <span class="tag tag-green">Active</span>
+            <span class="tag tag-gold">29 Clients</span>
+          </div>
+        </div>
+        <div class="card">
+          <div style="font-size:2rem;margin-bottom:16px">🔍</div>
+          <h3 style="font-size:1.1rem;margin-bottom:8px">SEO & Content</h3>
+          <p style="font-size:0.85rem;color:var(--text2);margin-bottom:16px">Organic growth, backlinks</p>
+          <div class="flex gap-8">
+            <span class="tag tag-green">Active</span>
+            <span class="tag tag-gold">31 Clients</span>
+          </div>
+        </div>
+        <div class="card">
+          <div style="font-size:2rem;margin-bottom:16px">🎨</div>
+          <h3 style="font-size:1.1rem;margin-bottom:8px">Brand & UI/UX</h3>
+          <p style="font-size:0.85rem;color:var(--text2);margin-bottom:16px">Identity, design, interfaces</p>
+          <div class="flex gap-8">
+            <span class="tag tag-green">Active</span>
+            <span class="tag tag-gold">18 Clients</span>
+          </div>
+        </div>
+        <div class="card">
+          <div style="font-size:2rem;margin-bottom:16px">☁️</div>
+          <h3 style="font-size:1.1rem;margin-bottom:8px">Cloud & DevOps</h3>
+          <p style="font-size:0.85rem;color:var(--text2);margin-bottom:16px">Infrastructure, CI/CD, ops</p>
+          <div class="flex gap-8">
+            <span class="tag tag-blue">Beta</span>
+            <span class="tag tag-gold">12 Clients</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PANEL: SETTINGS ────────────────────── -->
+    <div class="admin-panel" id="panel-settings">
+      <div style="max-width:640px">
+        <div class="card" style="margin-bottom:24px">
+          <h3 style="font-size:1.1rem;margin-bottom:20px;font-family:'DM Sans',sans-serif">⚙ Google Sheets Integration</h3>
+          <p style="font-size:0.875rem;color:var(--text2);margin-bottom:20px;line-height:1.65">
+            Connect your Google Apps Script Web App URL to enable form submissions and data retrieval. 
+            Open <code style="background:var(--card2);padding:2px 6px;border-radius:4px;font-size:0.8rem">js/main.js</code> and update the <code style="background:var(--card2);padding:2px 6px;border-radius:4px;font-size:0.8rem">SHEET_CONFIG.WEB_APP_URL</code>.
+          </p>
+          <div class="form-group">
+            <label class="form-label">Web App URL (from Apps Script)</label>
+            <input type="url" class="form-input" id="settingsUrl" placeholder="https://script.google.com/macros/s/..." />
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="saveSettings()">Save URL</button>
+        </div>
+
+        <div class="card" style="margin-bottom:24px">
+          <h3 style="font-size:1.1rem;margin-bottom:16px;font-family:'DM Sans',sans-serif">📋 Apps Script Setup Guide</h3>
+          <ol style="font-size:0.875rem;color:var(--text2);line-height:1.9;padding-left:18px">
+            <li>Go to <a href="https://sheets.google.com" target="_blank" style="color:var(--gold)">sheets.google.com</a> and create a new spreadsheet</li>
+            <li>Name the first sheet <code style="background:var(--card2);padding:2px 6px;border-radius:4px;font-size:0.8rem">Applications</code></li>
+            <li>Add headers: Timestamp, Company, Contact, Email, Phone, Website, Industry, Size, Services, Budget, Timeline, Description, Status</li>
+            <li>Go to <strong>Extensions → Apps Script</strong></li>
+            <li>Paste the Apps Script code from <code style="background:var(--card2);padding:2px 6px;border-radius:4px;font-size:0.8rem">apps-script/Code.gs</code></li>
+            <li>Click <strong>Deploy → New Deployment → Web App</strong></li>
+            <li>Set "Who has access" to <strong>Anyone</strong> and deploy</li>
+            <li>Copy the Web App URL and paste it above</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:1.1rem;margin-bottom:16px;font-family:'DM Sans',sans-serif">🔒 Security Note</h3>
+          <p style="font-size:0.875rem;color:var(--text2);line-height:1.65">
+            This admin panel uses a simple client-side password check for demo purposes. For production, implement proper server-side authentication. Change the default password in <code style="background:var(--card2);padding:2px 6px;border-radius:4px;font-size:0.8rem">js/main.js</code> → <code style="background:var(--card2);padding:2px 6px;border-radius:4px;font-size:0.8rem">ADMIN_PASS</code>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ─── APPLICATION DETAIL MODAL ──────────────────── -->
+<div class="modal-overlay" id="appModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="tag tag-gold" style="margin-bottom:16px" id="modal-status"></div>
+    <h3 id="modal-company">—</h3>
+    <p class="modal-meta">Submitted: <span id="modal-date">—</span></p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div class="modal-field">
+        <label>Contact Name</label>
+        <p id="modal-contact">—</p>
+      </div>
+      <div class="modal-field">
+        <label>Email</label>
+        <p id="modal-email">—</p>
+      </div>
+      <div class="modal-field">
+        <label>Phone</label>
+        <p id="modal-phone">—</p>
+      </div>
+      <div class="modal-field">
+        <label>Website</label>
+        <p id="modal-website">—</p>
+      </div>
+      <div class="modal-field">
+        <label>Industry</label>
+        <p id="modal-industry">—</p>
+      </div>
+      <div class="modal-field">
+        <label>Company Size</label>
+        <p id="modal-size">—</p>
+      </div>
+      <div class="modal-field">
+        <label>Budget</label>
+        <p id="modal-budget">—</p>
+      </div>
+      <div class="modal-field">
+        <label>Timeline</label>
+        <p id="modal-timeline">—</p>
+      </div>
+    </div>
+
+    <div class="modal-field" style="margin-top:8px">
+      <label>Services Requested</label>
+      <p id="modal-services">—</p>
+    </div>
+    <div class="modal-field">
+      <label>Project Description</label>
+      <p id="modal-desc" style="line-height:1.65;color:var(--text2)">—</p>
+    </div>
+
+    <div class="modal-actions" id="modal-row" data-idx="">
+      <button class="btn btn-gold" onclick="updateStatus(+document.getElementById('modal-row').dataset.idx, 'Approved')">✓ Approve</button>
+      <button class="btn btn-outline" onclick="updateStatus(+document.getElementById('modal-row').dataset.idx, 'In Progress')">◷ In Progress</button>
+      <button class="btn" style="background:rgba(232,93,93,0.1);color:var(--red)" onclick="updateStatus(+document.getElementById('modal-row').dataset.idx, 'Rejected')">✗ Reject</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+  // Sidebar panel switching + title update
+  const panelTitles = {
+    dashboard: ['Dashboard', 'Welcome back — here\'s what\'s happening'],
+    applications: ['Applications', 'Manage all client service requests'],
+    services: ['Services', 'Overview of your active service offerings'],
+    settings: ['Settings', 'Configure integrations and preferences']
+  };
+  document.querySelectorAll('.sidebar-item[data-panel]').forEach(item => {
+    item.addEventListener('click', () => {
+      const panel = item.dataset.panel;
+      const [title, subtitle] = panelTitles[panel] || ['', ''];
+      document.getElementById('panelTitle').textContent = title;
+      document.getElementById('panelSubtitle').textContent = subtitle;
+    });
+  });
+
+  function saveSettings() {
+    const url = document.getElementById('settingsUrl').value.trim();
+    if (url) {
+      showToast('URL saved! Update SHEET_CONFIG.WEB_APP_URL in main.js to persist.', 'success');
+    }
+  }
+
+  // Load on dashboard open
+  window.addEventListener('load', () => {
+    // auto-load if already logged in (session)
+  });
+</script>
+</body>
+</html>
